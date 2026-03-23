@@ -1,0 +1,72 @@
+---
+title: "ST_512-homework5"
+format: pdf
+author: "Lindsay Dodson"
+---
+
+## Question 1
+
+**a**
+
+| Source | df  | SS   | MS    | F      |
+|--------|-----|------|-------|--------|
+| A      | 4   | 375  | 93.75 | 61.27  |
+| B      | 2   | 462  | 231   | 150.98 |
+| AB     | 8   | 38   | 4.75  | 3.10   |
+| Error  | 165 | 253  | 1.53  |        |
+| Total  | 179 | 1128 |       |        |
+
+
+**b**
+
+```{r}
+1-pf(3.10, 8, 165)
+```
+
+At the 5% significance level, there is a significant interaction between A and B as seen through p = 0.0027 < 0.05.
+
+**c**
+
+```{r}
+1-pf(61.27, 4, 165)
+```
+
+At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 < 0.05.
+
+**d**
+
+```{r}
+1-pf(150.98, 2, 165)
+
+```
+
+At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 < 0.05.
+
+
+## Question 2
+
+**a**
+
+```{r}
+SSE<- 720
+a<- 4
+b<- 3
+n<-6
+df_e<- a*b*(n-1)
+MSE<-SSE/df_e
+SE_A<- sqrt(MSE/(a*n))
+
+tukey<-qt(1-0.05, a, df_e)/sqrt(2)
+tuk*SE_A
+
+# Bonferoni
+bon<- qt(1-(0.05/6), df_e)
+bon*SE_A
+```
+The Tukey HSD for Factor A is 84.3 and the Bonferroni MSD is 1.74.
+
+**b**
+```{r}
+
+```
+
