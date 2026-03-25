@@ -10,25 +10,25 @@ author: "Lindsay Dodson"
 
 | Source | df  | SS   | MS    | F      |
 |--------|-----|------|-------|--------|
-| A      | 4   | 375  | 93.75 | 61.27  |
-| B      | 2   | 462  | 231   | 150.98 |
-| AB     | 8   | 38   | 4.75  | 3.10   |
-| Error  | 165 | 253  | 1.53  |        |
-| Total  | 179 | 1128 |       |        |
+| A      | 4   | 375  | 93.75 | 27.82  |
+| B      | 2   | 462  | 231   | 68.55 |
+| AB     | 8   | 38   | 4.75  | 1.41   |
+| Error  | 75 | 253  | 3.37  |        |
+| Total  | 89 | 1128 |       |        |
 
 
 **b**
 
 ```{r}
-1-pf(3.10, 8, 165)
+1-pf(1.41, 8, 75)
 ```
 
-At the 5% significance level, there is a significant interaction between A and B as seen through p = 0.0027 < 0.05.
+At the 5% significance level, there is not a significant interaction between A and B as seen through p = 0.206 > 0.05.
 
 **c**
 
 ```{r}
-1-pf(61.27, 4, 165)
+1-pf(27.82, 4, 75)
 ```
 
 At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 < 0.05.
@@ -36,7 +36,7 @@ At the 5% significance level, there is a significant difference in mean response
 **d**
 
 ```{r}
-1-pf(150.98, 2, 165)
+1-pf(68.55, 2, 75)
 
 ```
 
@@ -51,22 +51,59 @@ At the 5% significance level, there is a significant difference in mean response
 SSE<- 720
 a<- 4
 b<- 3
-n<-6
+n<-3
 df_e<- a*b*(n-1)
 MSE<-SSE/df_e
 SE_A<- sqrt(MSE/(a*n))
 
 tukey<-qt(1-0.05, a, df_e)/sqrt(2)
-tuk*SE_A
+tukey*SE_A
 
 # Bonferoni
 bon<- qt(1-(0.05/6), df_e)
 bon*SE_A
 ```
-The Tukey HSD for Factor A is 84.3 and the Bonferroni MSD is 1.74.
+The Tukey HSD for Factor A is 63.78 and the Bonferroni MSD is 4.07.
 
 **b**
 ```{r}
+b_2<- 1
+df_e2<- a*b_2*(n-1)
+MSE_2<- SSE/df_e2
+SE_B<- sqrt(MSE_2/(a*n))
 
+tukey2<- qt(1-0.05, a, df_e2)
+tukey2*SE_B
+
+bon2<- qt(1-(0.05/6), df_e2)
+bon2*SE_A 
 ```
+The Tukey HSD for comparing the means of Factor A is 52.89 and the Bonferroni MSD is 4.77.
+
+## Question 3
+
+**a**
+
+$Y_{ijk}= \mu +\alpha_i +\beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk}$
+
+i = 1,2,3 plant varieties,   j=1,2,3 temperatures,    k=1,...,8 pots
+
+$Y_{ijk} = $ dry weight of plant material for ith plant variety, jth temperature, kth pot
+
+$\mu=$ a constant 
+
+$\alpha_i=$ effect of ith plant variety
+
+$\beta_j=$ effect of jth temperature
+
+$(\alpha\beta)_{ij}=$ interaction of plant variety and temperature
+
+$\epsilon_{ijk}=$ random error of kth pot in the ith plant variety and jth time of day 
+
+$\epsilon_{ijk} ~ iid N(0, \sigma^2)$ The error is indepenedent and follows a normal distribution with mean 0 and a constant variance.
+
+
+**b**
+
+
 
