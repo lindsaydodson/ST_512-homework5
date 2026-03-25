@@ -105,5 +105,30 @@ $\epsilon_{ijk} ~ iid N(0, \sigma^2)$ The error is indepenedent and follows a no
 
 **b**
 
+| Source | df  | SS   | MS    | F      | p-value |
+|--------|-----|------|-------|--------|---------|
+| Model  | 8   | 71692.11|189.01| 27.82|< 0.0001 |
+| Error  | 1   | 47.413 | 47.413   | 68.55 |          |
+| Total  | 7 | 71739.52 |       |        |
+
+
+| Source | df  | SS   | MS    | F      | p-value |
+|--------|-----|------|-------|--------|---------|
+|Variety | 2   |3325.78|1662.89|35.07  |         |
+|Temperature| 2   | 104035.04  | 52017.52   | 1097.12 |          |
+|var*temp|63  | 107360.82  | 1704.14  |35.94   |         |
+
+```{r}
+# calculate pvals
+```
+
+
+**c**
+
+hand drawn picture
+
+The varieties all follow a similar trend. As temperature increases, the weight also increases. There is a significant interaction between variety and temperature  (I think ?? because the lines cross)
+
+**d**
 
 
