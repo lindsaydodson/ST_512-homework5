@@ -101,7 +101,7 @@ $(\alpha\beta)_{ij}=$ interaction of plant variety and temperature
 
 $\epsilon_{ijk}=$ random error of kth pot in the ith plant variety and jth time of day
 
-$\epsilon_{ijk}$ ~ $iid N(0, \sigma^2)$ The error is independent and follows a normal distribution with mean 0 and a constant variance.
+$\epsilon_{ijk}$ \~ $iid N(0, \sigma^2)$ The error is independent and follows a normal distribution with mean 0 and a constant variance.
 
 **b**
 
@@ -132,7 +132,7 @@ The varieties all follow a similar trend. As temperature increases, the weight a
 
 **d**
 
-$H_0: (\alpha\beta)_{ij}=0$ for all i and j 
+$H_0: (\alpha\beta)_{ij}=0$ for all i and j
 
 $H_0: (\alpha\beta)_{ij}\neq0$ for some i and j
 
@@ -140,8 +140,42 @@ F-val = 35.94
 
 p-val=0.132
 
-There is not a statistically significant interaction between plant variety and greenhouse temperature on dry plant weight as seen through p=0.132 > 0.05.
-
+There is not a statistically significant interaction between plant variety and greenhouse temperature on dry plant weight as seen through p=0.132 \> 0.05.
 
 ## Question 4
+
+|             |     |         |         |       |         |
+|-------------|-----|---------|---------|-------|---------|
+| souce       | df  | SS      | MS      | F-val | p-val   |
+| climate     | 2   | 1255.24 | 627.62  | 11.13 | 0.00017 |
+| location    | 2   | 2126.74 | 1063.37 | 18.86 | \~0     |
+| interaction | 4   | 882.76  | 220.69  | 3.91  | 0.0098  |
+| error       | 36  | 1.566   | 56.38   |       |         |
+| total       | 44  | 4266.31 |         |       |         |
+
+```{r}
+1-pf(11.13,2,36)
+1-pf(18.86,2,36)
+1-pf(3.91,4,36)
+```
+
+$H_0: \mu_{11}+\mu_{12}=\mu_{31}+\mu_{32}$    $H_A: \mu_{11}+\mu_{12}\neq\mu_{31}+\mu_{32}$
+
+$\hat{L}=\frac{1}{2}\mu_{11}+\frac{1}{2}\mu_{12}-\frac{1}{2}\mu_{31}-\frac{1}{2}\mu_{32}$
+
+$\hat{L}=\frac{1}{2}\bar{y}_{11}+\frac{1}{2}\bar{y}_{12}-\frac{1}{2}\bar{y}_{31}-\frac{1}{2}\bar{y}_{32}=0$
+
+$\hat{L}=\frac{22.8+19.8}{2}-\frac{28+26}{2}=-5.7$
+
+$s^2(\hat{L})=MSE*\sum\frac{C_i^2}{n_i}=56.38 * \frac{4*0.5^2}{5}=11.276$
+
+$SE= \sqrt{11.276}=3.358$
+
+Test Stat = $\frac{\hat{L}}{SE}=-1.697$
+
+
+How to get p-val??
+```{r}
+1-pf(-1.697,2,36)
+```
 
