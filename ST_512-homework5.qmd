@@ -179,3 +179,27 @@ How to get p-val??
 1-pf(-1.697,2,36)
 ```
 
+
+## Question 5
+
+**a**
+
+Testing Model 1 (full) and Model 2 (reduced).
+
+$F= \frac{42122-42088/296-295}{42088/295}=0.238$
+
+```{r}
+1-pf(0.238,) #which df model to use?
+```
+
+
+**b**
+
+Testing Model 1 (full) and Model 2 (reduced).
+
+$F= \frac{42873-42088/296-295}{42088/295}=0.238=5.50$
+
+```{r}
+1-pf(5.50,)
+```
+
