@@ -8,14 +8,13 @@ author: "Lindsay Dodson"
 
 **a**
 
-| Source | df  | SS   | MS    | F      |
-|--------|-----|------|-------|--------|
-| A      | 4   | 375  | 93.75 | 27.82  |
+| Source | df  | SS   | MS    | F     |
+|--------|-----|------|-------|-------|
+| A      | 4   | 375  | 93.75 | 27.82 |
 | B      | 2   | 462  | 231   | 68.55 |
-| AB     | 8   | 38   | 4.75  | 1.41   |
-| Error  | 75 | 253  | 3.37  |        |
-| Total  | 89 | 1128 |       |        |
-
+| AB     | 8   | 38   | 4.75  | 1.41  |
+| Error  | 75  | 253  | 3.37  |       |
+| Total  | 89  | 1128 |       |       |
 
 **b**
 
@@ -23,7 +22,7 @@ author: "Lindsay Dodson"
 1-pf(1.41, 8, 75)
 ```
 
-At the 5% significance level, there is not a significant interaction between A and B as seen through p = 0.206 > 0.05.
+At the 5% significance level, there is not a significant interaction between A and B as seen through p = 0.206 \> 0.05.
 
 **c**
 
@@ -31,7 +30,7 @@ At the 5% significance level, there is not a significant interaction between A a
 1-pf(27.82, 4, 75)
 ```
 
-At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 < 0.05.
+At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 \< 0.05.
 
 **d**
 
@@ -40,8 +39,7 @@ At the 5% significance level, there is a significant difference in mean response
 
 ```
 
-At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 < 0.05.
-
+At the 5% significance level, there is a significant difference in mean response across levels of factor A as seen through p = 0 \< 0.05.
 
 ## Question 2
 
@@ -63,9 +61,11 @@ tukey*SE_A
 bon<- qt(1-(0.05/6), df_e)
 bon*SE_A
 ```
+
 The Tukey HSD for Factor A is 63.78 and the Bonferroni MSD is 4.07.
 
 **b**
+
 ```{r}
 b_2<- 1
 df_e2<- a*b_2*(n-1)
@@ -78,6 +78,7 @@ tukey2*SE_B
 bon2<- qt(1-(0.05/6), df_e2)
 bon2*SE_A 
 ```
+
 The Tukey HSD for comparing the means of Factor A is 52.89 and the Bonferroni MSD is 4.77.
 
 ## Question 3
@@ -86,11 +87,11 @@ The Tukey HSD for comparing the means of Factor A is 52.89 and the Bonferroni MS
 
 $Y_{ijk}= \mu +\alpha_i +\beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk}$
 
-i = 1,2,3 plant varieties,   j=1,2,3 temperatures,    k=1,...,8 pots
+i = 1,2,3 plant varieties, j=1,2,3 temperatures, k=1,...,8 pots
 
-$Y_{ijk} = $ dry weight of plant material for ith plant variety, jth temperature, kth pot
+\$Y\_{ijk} = \$ dry weight of plant material for ith plant variety, jth temperature, kth pot
 
-$\mu=$ a constant 
+$\mu=$ a constant
 
 $\alpha_i=$ effect of ith plant variety
 
@@ -98,37 +99,49 @@ $\beta_j=$ effect of jth temperature
 
 $(\alpha\beta)_{ij}=$ interaction of plant variety and temperature
 
-$\epsilon_{ijk}=$ random error of kth pot in the ith plant variety and jth time of day 
+$\epsilon_{ijk}=$ random error of kth pot in the ith plant variety and jth time of day
 
-$\epsilon_{ijk} ~ iid N(0, \sigma^2)$ The error is indepenedent and follows a normal distribution with mean 0 and a constant variance.
-
+$\epsilon_{ijk}$ ~ $iid N(0, \sigma^2)$ The error is independent and follows a normal distribution with mean 0 and a constant variance.
 
 **b**
 
-| Source | df  | SS   | MS    | F      | p-value |
-|--------|-----|------|-------|--------|---------|
-| Model  | 8   | 71692.11|189.01| 27.82|< 0.0001 |
-| Error  | 1   | 47.413 | 47.413   | 68.55 |          |
-| Total  | 7 | 71739.52 |       |        |
+| Source | df  | SS       | MS     | F     | p-value   |
+|--------|-----|----------|--------|-------|-----------|
+| Model  | 8   | 71692.11 | 189.01 | 27.82 | \< 0.0001 |
+| Error  | 1   | 47.413   | 47.413 | 68.55 |           |
+| Total  | 7   | 71739.52 |        |       |           |
 
-
-| Source | df  | SS   | MS    | F      | p-value |
-|--------|-----|------|-------|--------|---------|
-|Variety | 2   |3325.78|1662.89|35.07  |         |
-|Temperature| 2   | 104035.04  | 52017.52   | 1097.12 |          |
-|var*temp|63  | 107360.82  | 1704.14  |35.94   |         |
+| Source      | df  | SS        | MS       | F       | p-value |
+|-------------|-----|-----------|----------|---------|---------|
+| Variety     | 2   | 3325.78   | 1662.89  | 35.07   | 0.119   |
+| Temperature | 2   | 104035.04 | 52017.52 | 1097.12 | 0.021   |
+| var\*temp   | 63  | 107360.82 | 1704.14  | 35.94   | 0.132   |
 
 ```{r}
-# calculate pvals
-```
+1-pf(35.07,2,1)
+1-pf(1097.12,2,1)
+1-pf(35.94,63,1)
 
+```
 
 **c**
 
 hand drawn picture
 
-The varieties all follow a similar trend. As temperature increases, the weight also increases. There is a significant interaction between variety and temperature  (I think ?? because the lines cross)
+The varieties all follow a similar trend. As temperature increases, the weight also increases. There is a significant interaction between variety and temperature since the effect of change in the variety levels are not constant across changing temperatures. (I think ?? because the lines cross)
 
 **d**
 
+$H_0: (\alpha\beta)_{ij}=0$ for all i and j 
+
+$H_0: (\alpha\beta)_{ij}\neq0$ for some i and j
+
+F-val = 35.94
+
+p-val=0.132
+
+There is not a statistically significant interaction between plant variety and greenhouse temperature on dry plant weight as seen through p=0.132 > 0.05.
+
+
+## Question 4
 
